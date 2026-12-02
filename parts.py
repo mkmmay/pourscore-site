@@ -65,19 +65,17 @@ PH_MILK = phone('<span class="mono">Milk</span><h3>Perfect your milk</h3>' + ''.
                        ('3', 'Height', 'Judge it by how far it rises', 0), ('4', 'Sound', 'Listen for the change', 0)]))
 
 _rnd = random.Random(7)
-_heat = ''.join(f'<i class="{_rnd.choice(["", "l1", "l2", "l3", "l3"])}" style="--i:{n}"></i>' for n in range(56))
+_heat = ''.join(f'<i class="{_rnd.choice(["", "l1", "l2", "l3", "l3"])}" style="--i:{n}"></i>' for n in range(84))
 PH_PROG = phone(f'''<span class="mono">Progress</span><h3>Confident</h3>
 <div class="bar"><i style="width:72%"></i></div><div class="mono" style="margin-top:5px">72% to Café Ready</div>
 <div class="heat">{_heat}</div>
 <div class="row"><span><b>9 day streak</b><i>Poured today</i></span><span class="tag g tag-r">Best</span></div>
-<div class="row"><span><b>41 pours logged</b><i>Private by default</i></span></div>''')
+<div class="row"><span><b>41 pours logged</b><i>Private by default</i></span></div>
+<div class="btn-m">Log a pour</div>''')
 
 _CARDS = [
-    ('guided', 'Guided pours', 'A path draws across the cup in time with the pour, built for wet hands.', '<path d="M4 18c4-10 12-10 16 0M12 4v6"/>'),
-    ('tilt', 'Live tilt', 'See your cup angle in degrees, green when you are in range.', '<path d="M4 18a8 8 0 0 1 16 0M12 18l4-6"/>'),
     ('rehearsal', 'Dry rehearsal', 'Practise the motion with an empty jug and a scrolling trace.', '<path d="M3 12c3-6 5 6 8 0s5 6 8 0"/>'),
     ('milk', 'Perfect your milk', 'Aeration and incorporation, with height and sound cues to judge your milk.', '<path d="M8 3h8l-1 5 2 4v9H7v-9l2-4z"/>'),
-    ('progress', 'Progress and streaks', 'Log pours, keep your flame lit and unlock five tiers.', '<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'),
     ('patterns', 'Pattern library', 'Nine patterns from a first heart to a swan.', '<circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/>'),
 ]
 CARDS = ''.join(

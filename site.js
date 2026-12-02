@@ -28,7 +28,7 @@
   function light() {
     var vh = window.innerHeight;
     groups.forEach(function (g) {
-      var p = (vh * 0.92 - g[0].getBoundingClientRect().top) / (vh * 0.45);
+      var p = (vh * 0.92 - g[0].getBoundingClientRect().top) / (vh * 0.3);
       var k = Math.round(Math.max(0, Math.min(1, p)) * g[1].length);
       g[1].forEach(function (w, i) { w.classList.toggle('lit', i < k); });
     });
@@ -78,9 +78,14 @@
       if (tcap) tcap.innerHTML = '<span class="mono">' + rungs[i].querySelector('.mono').textContent + ' &middot; ' +
         rungs[i].querySelector('b').textContent + '</span>' + rungs[i].querySelector('p').textContent;
     };
+    var paused = false; // hold the highlight while someone is reading a tier
+    ['mouseenter', 'focusin'].forEach(function (e) { ladder.addEventListener(e, function () { paused = true; }); });
+    ['mouseleave', 'focusout'].forEach(function (e) { ladder.addEventListener(e, function () { paused = false; }); });
     var climb = function () {
-      step = (step + 1) % (rungs.length + 2); // the two extra steps hold on Barista
-      if (step < rungs.length) setTier(step);
+      if (!paused) {
+        step = (step + 1) % (rungs.length + 2); // the two extra steps hold on Barista
+        if (step < rungs.length) setTier(step);
+      }
       tick = setTimeout(climb, 1000);
     };
     if (reduce || !('IntersectionObserver' in window)) setTier(rungs.length - 1);

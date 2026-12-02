@@ -54,10 +54,10 @@ body.wide main { padding: 0; }
 /* proof strip */
 /* a floating glass pill, styled after the app's tab bar: hairline glass border, dark see-through fill, soft drop shadow */
 .strip { padding: 8px 0 24px; }
-.stats { display: grid; grid-template-columns: repeat(4,1fr); align-items: center; padding: 8px; border-radius: 999px; border: 1px solid rgba(244,236,228,.2); background: linear-gradient(180deg, rgba(244,236,228,.08), rgba(244,236,228,.02)), rgba(26,21,19,.72); box-shadow: 0 18px 40px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.07); -webkit-backdrop-filter: blur(16px) saturate(140%); backdrop-filter: blur(16px) saturate(140%); }
+.stats { display: grid; grid-template-columns: repeat(4,1fr); align-items: center; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .stats .s { position: relative; text-align: center; padding: 20px 16px; }
 .stats .s + .s::before { content: ""; position: absolute; left: 0; top: 24%; bottom: 24%; width: 1px; background: rgba(244,236,228,.14); }
-.stats strong { display: block; color: var(--ink); font-size: 38px; letter-spacing: -.03em; line-height: 1; margin-bottom: 8px; }
+.stats strong { display: block; color: var(--ink); font-size: 34px; letter-spacing: -.03em; line-height: 1; margin-bottom: 8px; }
 .stats span { font: 500 11px/1.4 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 
 /* how it works */
@@ -120,7 +120,7 @@ body.wide main { padding: 0; }
 
 /* feature cards */
 .cards { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-.fcard { display: flex; flex-direction: column; border: 1px solid transparent; border-radius: var(--r-feature); padding: 26px; text-decoration: none; color: var(--ink2); min-height: 260px; transition: transform .3s, box-shadow .3s; }
+.fcard { display: flex; flex-direction: column; border: 1px solid transparent; border-radius: var(--r-feature); padding: 26px; text-decoration: none; color: var(--ink2); min-height: 220px; transition: transform .3s, box-shadow .3s; }
 @media (hover:hover) and (pointer:fine) { .fcard:hover { transform: translateY(-6px); box-shadow: 0 18px 44px rgba(228,87,46,.2); } }
 .js .fcard:active, .store:active { transform: scale(.97); transition-duration: .12s; }
 .fcard .ic svg { width: 24px; height: 24px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -173,10 +173,10 @@ body.wide main { padding: 0; }
 .intro .panel::after { content: ""; position: absolute; left: -120px; top: -160px; width: 520px; height: 420px; background: radial-gradient(closest-side, rgba(228,87,46,.2), transparent); z-index: -1; }
 .intro .wm { position: absolute; right: -46px; bottom: -56px; width: 240px; opacity: .07; transform: rotate(-14deg); z-index: -1; }
 .wide .intro h2 { font-size: clamp(34px, 4.6vw, 60px); margin: 0; text-wrap: balance; }
-.intro p { font-size: 20px; line-height: 1.6; margin: 0; padding-left: 24px; border-left: 2px solid rgba(228,87,46,.6); }
+.intro p { font-size: 20px; line-height: 1.6; margin: 0; }
 
 /* words light up one by one as the heading scrolls into view (site.js splits them) */
-.js [data-words] .w { color: #4A403A; transition: color .35s; }
+.js [data-words] .w { color: #8c7d74; transition: color .35s; }
 .js [data-words] .w.lit { color: var(--ink); }
 .js [data-words] em .w.lit { color: var(--accent); }
 
@@ -218,7 +218,6 @@ body.wide main { padding: 0; }
   .rung p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .js .tier-cap { display: block; min-height: 3.4em; margin: 16px 0 0; font-size: 15px; }
   .tier-cap .mono { display: block; color: var(--accent); margin-bottom: 4px; }
-  .stats { border-radius: var(--r-feature); padding: 4px; }
   .stats .s { padding: 14px 4px; }
   .stats strong { font-size: 24px; margin-bottom: 6px; }
   .stats span { display: block; font-size: 10px; letter-spacing: .03em; }
@@ -270,3 +269,11 @@ body.wide main { padding: 0; }
 @keyframes rdraw { 0% { stroke-dasharray: 0 2; } 78%, 94% { stroke-dasharray: 1 2; } 100% { stroke-dasharray: 1 2; opacity: 0; } }
 @keyframes rride { 0% { offset-distance: 0%; opacity: 1; } 78%, 94% { offset-distance: 100%; opacity: 1; } 100% { offset-distance: 100%; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .phone.go .rtrace, .phone.go .rdot { animation: none; } }
+
+/* batch 4: paragraph gap in the steps, quiet disclosure line, illustrative label, phone buttons pinned to the bottom */
+.step p + p { margin-top: 14px; }
+.step p.small { font-size: 15px; color: var(--muted); }
+.ill { margin: -24px 0 56px; font: 500 12px/1.5 'IBM Plex Mono', monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.phone:has(.btn-m) { display: flex; flex-direction: column; }
+.phone .btn-m { margin-top: auto; }
+@media (max-width: 900px) { .ill { margin: -12px 0 40px; } }

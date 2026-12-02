@@ -96,10 +96,12 @@ def page(title, desc, body, current, root, wide=False, ld=(), tab=None):
 <main id="main" tabindex="-1">{open_}
 {body}
 {close_}</main>
-<footer><div class="wrap">
-<span>&copy; 2026 Pour Score. Marlon Kazim May, trading as Pour Score.</span>
-<span><a href="{root}{seo.HUB}">Patterns</a> &middot; <a href="{root}{seo.LEARN}">Learn latte art</a> &middot; <a href="{root}{seo.FAQ}">Questions</a> &middot; {'<a href="' + root + blog.HUB + '">Tips</a> &middot; ' if POSTS else ''}<a href="{root}features/">Features</a> &middot; <a href="{root}support/">Support</a> &middot; <a href="{root}privacy/">Privacy</a> &middot; <a href="{root}terms/">Terms</a> &middot; <a href="{root}security/">Security</a></span>
-<span><a href="https://www.instagram.com/pourscoreapp/" rel="me noopener">Instagram</a> &middot; <a href="https://www.tiktok.com/@pourscoreapp" rel="me noopener">TikTok</a></span>
+<footer><div class="wrap fgrid">
+<div class="fabout"><b>Pour Score</b><br>&copy; 2026 Pour Score. Marlon Kazim May, trading as Pour Score.</div>
+<nav aria-label="Learn"><span class="fh">Learn</span><a href="{root}{seo.HUB}">Patterns</a><a href="{root}{seo.LEARN}">Learn latte art</a><a href="{root}{seo.FAQ}">Questions</a>{'<a href="' + root + blog.HUB + '">Tips</a>' if POSTS else ''}</nav>
+<nav aria-label="Pour Score"><span class="fh">Pour Score</span><a href="{root}features/">Features</a><a href="{root}support/">Support</a><a href="{root}security/">Security</a></nav>
+<nav aria-label="Legal"><span class="fh">Legal</span><a href="{root}privacy/">Privacy</a><a href="{root}terms/">Terms</a></nav>
+<nav aria-label="Follow"><span class="fh">Follow</span><a href="https://www.instagram.com/pourscoreapp/" rel="me noopener">Instagram</a><a href="https://www.tiktok.com/@pourscoreapp" rel="me noopener">TikTok</a></nav>
 </div></footer>
 {tail}
 </body>
@@ -169,7 +171,7 @@ def read(name):
     return (HERE / 'src' / name).read_text()
 
 
-def support_cards(root):
+def support_cards(root, fold=False):
     """The Support cards as a dict, so the home Support section and the /support/ page use the same markup. root is '' or '../'."""
     ic = lambda d: f'<span class="ic"><svg viewBox="0 0 24 24"><path d="{d}"/></svg></span>'
     return {
@@ -185,20 +187,21 @@ def support_cards(root):
 <div>{ic("M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6")}
 <h3>Deleting your account</h3>
 <p>Your account, pours and photos are permanently deleted within 30 days. See the <a href="{root}privacy/">Privacy Policy</a> for details.</p></div>
+<details class="dsteps"{"" if fold else " open"}><summary>Steps in the app</summary>
 <ol class="steps">
 <li>Tap your <b>profile picture</b> at the top of Home or Community.</li>
 <li>Tap <b>Edit profile</b>.</li>
 <li>Under <b>Account</b> at the bottom, tap <b>Delete account</b>.</li>
 <li>Tap <b>Delete account</b> again to confirm.</li>
-</ol>
+</ol></details>
 </div>''',
     }
 
 
-_s = support_cards('')
+_s = support_cards('', fold=True)
 home = fill(read('home.html')) + f'''
 <section class="sec support" id="support"><div class="wrap">
-<div class="sechead rv"><div><h2>Support</h2></div><p>We aim to reply within 5 working days.</p></div>
+<div class="sechead rv"><div><p class="kicker">Support</p><h2>We are here <em>to help.</em></h2></div><p>We aim to reply within 5 working days.</p></div>
 <div class="sgrid">
 {_s['help']}
 {_s['legal']}
