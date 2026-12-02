@@ -50,7 +50,7 @@ SUBS['{cupdefs}'] = f'<svg class="cupdefs" width="0" height="0" aria-hidden="tru
 def page(title, desc, body, current, root, wide=False, ld=(), tab=None):
     nav = ''.join(
         f'<a href="{root}{href}"{" aria-current=page" if key == current else ""}>{label}</a>'
-        for key, href, label in [('features', 'features/', 'Features'), ('support', 'support/', 'Support'), ('privacy', 'privacy/', 'Privacy'), ('terms', 'terms/', 'Terms')]
+        for key, href, label in [('features', 'features/', 'Features'), ('patterns', seo.HUB, 'Patterns'), ('learn', seo.LEARN, 'Learn'), ('support', 'support/', 'Support')]
     )
     stores = f'<div class="hstores">{header_stores(root)}</div>'
     extra = (f'<link rel="stylesheet" href="{root}{v("landing.css")}">\n' if wide else '') + '<script>document.documentElement.className="js"</script>'

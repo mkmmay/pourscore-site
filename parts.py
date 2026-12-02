@@ -19,10 +19,14 @@ def _badge(icon, name, url, live, soon):
 
 
 STORE = '<div class="stores">' + ''.join(_badge(*s) for s in _STORES) + '</div>'
+# Hero: until the store links exist the badges are dead spans, so the hero shows one quiet line and the early-access button leads.
+STORE_HERO = STORE if (APP_STORE_URL or PLAY_URL) else '<p class="fine soon">Coming soon on the App Store and Google Play</p>'
 
 
 def header_stores(root):
-    """Compact store buttons for the header; until the links exist they jump to the download section."""
+    """Header action. Until a store link exists it is one early-access button (the store buttons would only scroll to the form)."""
+    if not (APP_STORE_URL or PLAY_URL):
+        return f'<a class="hs hs-cta" href="{root}#start">Get early access</a>'
     return ''.join(f'<a class="hs" href="{url or root + "#start"}" aria-label="{name}">{icon}<span>{name}</span></a>'
                    for icon, name, url, _, _ in _STORES)
 
@@ -87,5 +91,5 @@ CUP_DEFS = '<defs>\n<radialGradient id="cf" cx="50%" cy="42%" r="60%"><stop offs
 CUP_BODY = '<circle cx="200" cy="200" r="192" fill="url(#sc)"/>\n<circle cx="200" cy="200" r="168" fill="none" stroke="#B9A794" stroke-width="2" opacity=".6"/>\n<path d="M318 168h50a30 30 0 0 1 0 64h-50v-18h48a12 12 0 0 0 0-28h-48z" fill="url(#mg)" stroke="#BFAF9C" stroke-width="2"/>\n<circle cx="200" cy="200" r="148" fill="url(#mg)"/>\n<circle cx="200" cy="200" r="130" fill="#C9B9A6"/>\n<circle cx="200" cy="200" r="124" fill="url(#cf)"/>\n<circle cx="200" cy="200" r="124" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="3"/>\n'
 CUP_SVG = '<svg viewBox="0 0 400 400" aria-hidden="true">\n' + CUP_DEFS + CUP_BODY + '</svg>\n'
 
-SUBS = {'{cup_svg}': CUP_SVG, '{store}': STORE, '{store_dark}': STORE, '{ph_list}': PH_LIST, '{ph_pour}': PH_POUR, '{ph_tilt}': PH_TILT,
+SUBS = {'{cup_svg}': CUP_SVG, '{store}': STORE, '{store_hero}': STORE_HERO, '{store_dark}': STORE, '{ph_list}': PH_LIST, '{ph_pour}': PH_POUR, '{ph_tilt}': PH_TILT,
         '{ph_trace}': PH_TRACE, '{ph_milk}': PH_MILK, '{ph_prog}': PH_PROG, '{cards}': CARDS}
