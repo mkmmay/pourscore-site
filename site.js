@@ -171,7 +171,7 @@
     b.style.top = (50 - 42 * Math.sin(a) - 8 + 8) + '%';
     b.style.setProperty('--r', ((i - 3) * 7) + 'deg');
     var ti = new Image(); ti.src = 'patterns/' + p[0] + '.webp'; ti.alt = ''; b.appendChild(ti);
-    b.addEventListener('click', function () { user = true; clearInterval(timer); show(i); });
+    b.addEventListener('click', function () { user = true; clearInterval(timer); cap.setAttribute('aria-live', 'polite'); show(i); });
     stage.appendChild(b); tiles.push(b);
   });
   function show(i) {
@@ -185,8 +185,12 @@
     hero.style.setProperty('--glow', 'rgba(' + P[i][3] + ',.24)');
   }
   show(0);
-  if (!reduce)
-    timer = setInterval(function () { if (!document.hidden) show((cur + 1) % P.length); }, 4200);
+  // the cup advances by itself, but stops while the visitor is hovering or has focus inside it, and for good once they pick a pattern
+  var run = function () { if (!reduce && !user) { clearInterval(timer); timer = setInterval(function () { if (!document.hidden) show((cur + 1) % P.length); }, 4200); } };
+  var hold = function () { clearInterval(timer); };
+  stage.addEventListener('mouseenter', hold); stage.addEventListener('focusin', hold);
+  stage.addEventListener('mouseleave', run); stage.addEventListener('focusout', function (e) { if (!stage.contains(e.relatedTarget)) run(); });
+  run();
 })();
 
 // Early access form: posts to the waitlist edge function; ?s= shows the result of the email links.
@@ -196,6 +200,10 @@
   var API = 'https://brgzrpfjavmqajmaqdjc.supabase.co/functions/v1/waitlist';
   var msg = f.querySelector('.ea-msg');
   var say = function (t) { msg.textContent = t; };
+  var emailErr = document.getElementById('ea-email-err'), consentErr = document.getElementById('ea-consent-err');
+  var flag = function (input, box, text) { box.textContent = text; input.setAttribute('aria-invalid', 'true'); input.focus(); };
+  var clear = function () { emailErr.textContent = consentErr.textContent = ''; f.email.removeAttribute('aria-invalid'); f.consent.removeAttribute('aria-invalid'); };
+  f.email.addEventListener('input', clear); f.consent.addEventListener('change', clear);
   var status = { confirmed: 'You are on the list. We will email you when early access opens.',
     unsubscribed: 'You have been removed from the list.',
     invalid: 'That link has expired or was already used. Sign up again below.' };
@@ -209,8 +217,9 @@
   f.addEventListener('submit', function (e) {
     e.preventDefault();
     var d = new FormData(f), btn = f.querySelector('button');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((d.get('email') || '').trim())) return say('Please enter a valid email address.');
-    if (!f.consent.checked) return say('Please tick the box to join the list.');
+    clear(); say('');
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((d.get('email') || '').trim())) return flag(f.email, emailErr, 'Please enter a valid email address.');
+    if (!f.consent.checked) return flag(f.consent, consentErr, 'Please tick the box to join the list.');
     btn.disabled = true; say('Sending...');
     fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ email: d.get('email'), consent: true, tips: f.tips.checked, website: d.get('website') }) })

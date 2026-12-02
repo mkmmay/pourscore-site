@@ -82,9 +82,9 @@ main:focus { outline: none; }
 @media (hover:hover) and (pointer:fine) { .btn:hover { background: var(--accent-hover); transform: translateY(-2px); } }
 .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .btn.sm { padding: 11px 18px; font-size: 14px; }
-.final { margin: 40px 0 0; border-radius: 36px; padding: 80px 24px; text-align: center; background: radial-gradient(70% 90% at 50% 0%, var(--accent) 0%, #9A3A1C 45%, #2a130b 100%); position: relative; overflow: hidden; }
+.final { margin: 40px 0 0; border-radius: 36px; padding: 80px 24px; text-align: center; background: radial-gradient(70% 90% at 50% 0%, var(--accent) 0%, #9A3A1C 36%, #2a130b 100%); position: relative; overflow: hidden; }
 .final h2 { color: var(--cream); font-size: clamp(30px, 4.2vw, 50px); line-height: 1.06; margin: 0 0 12px; }
-.final p { color: #FFE2D3; font-size: 19px; margin: 0 auto 28px; max-width: 520px; }
+.final p { color: var(--cream); font-size: 19px; margin: 0 auto 28px; max-width: 520px; }
 .final .btn { background: var(--bg); color: var(--ink); }
 .final .btn:hover { background: #000; }
 .final img { position: absolute; width: 220px; opacity: .13; }
