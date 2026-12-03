@@ -34,9 +34,9 @@ def nice(d):
 
 TIP_CTA = CTA.replace('../', '../../').replace(
     "Practise it with Pour Score</h2>\n<p>Pour Score draws the path across your cup in time with the pour and shows your jug angle live. "
-    "Rehearse the movement with an empty jug first, then pour. Join the early access list to try it before launch.</p>",
-    "Want a tip like this each week?</h2>\n<p>Join the early access list on the home page. We will invite you to try Pour Score before it "
-    "launches, send a weekly latte art tip, and tell you when it is on the App Store and Google Play.</p>")
+    "Rehearse the movement with an empty jug first, then pour. Free to start on the App Store.</p>",
+    "Want a tip like this each week?</h2>\n<p>Get Pour Score free on the App Store, and join the email list on the home page "
+    "for a weekly latte art tip.</p>")
 assert 'each week' in TIP_CTA
 
 

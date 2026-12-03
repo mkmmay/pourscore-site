@@ -116,8 +116,8 @@ def ladder(tier):
 
 CTA = '''<section class="final"><img class="l" src="../patterns/rosetta.webp" width="480" height="480" alt=""><img class="r" src="../patterns/heart.webp" width="480" height="480" alt="">
 <div class="inner"><h2>Practise it with Pour Score</h2>
-<p>Pour Score draws the path across your cup in time with the pour and shows your jug angle live. Rehearse the movement with an empty jug first, then pour. Join the early access list to try it before launch.</p>
-<a class="btn" href="../#start">Get early access</a></div></section>'''
+<p>Pour Score draws the path across your cup in time with the pour and shows your jug angle live. Rehearse the movement with an empty jug first, then pour. Free to start on the App Store.</p>
+<a class="btn" href="https://apps.apple.com/app/id6819602549">Download on the App Store</a></div></section>'''
 
 
 ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
@@ -157,7 +157,7 @@ def patterns_page(pats, order):
                 else f'Guided live in Pour Score: {chapters} chapter{"" if chapters == 1 else "s"}, with the path drawn on your cup.')
         details += (f'<section class="pdetail" id="{slug(k)}" aria-label="{name}"><div class="pd-text"><p class="tier">{ladder(p["tier"])}'
                     f'<span class="ml">Tier {n + 1} of 5 &middot; {p["tier"]}</span></p><h3>{name}</h3><p>{esc(p["blurb"])}</p>'
-                    f'<p class="teach">{more}</p><a class="btn sm" href="../#start">Get early access</a></div>'
+                    f'<p class="teach">{more}</p><a class="btn sm" href="https://apps.apple.com/app/id6819602549">Get Pour Score</a></div>'
                     f'<div class="pcup pd-cup"><svg viewBox="0 0 400 400" aria-hidden="true">{CUP_BODY}{extra}</svg>'
                     f'<img src="../patterns/{k}.webp" width="480" height="480" alt="" loading="lazy"></div></section>')
     h = pats['heart']
@@ -198,8 +198,8 @@ def faq():
          "Pour Score has five tiers: Beginner, Home Pourer, Confident, Café Ready and Barista. Each one unlocks as you log pours, and you cannot be ranked against anyone. "
          "Your tier moves when your pours do."),
         ('Is Pour Score available now?',
-         "Pour Score is in early access. <a href=\"../#start\">Leave your email on the home page</a> and we will invite you to try it before launch, "
-         "and tell you when it is on the App Store."),
+         "Yes. Pour Score is on the App Store in the UK, Australia and New Zealand, and free to start. "
+         "<a href=\"https://apps.apple.com/app/id6819602549\">Get it on the App Store</a>."),
     ]
 
 
@@ -251,9 +251,8 @@ def home_ld():
          'email': 'support@pourscoreapp.com',
          'sameAs': ['https://www.instagram.com/pourscoreapp/', 'https://www.tiktok.com/@pourscoreapp']},
         {'@type': 'WebSite', 'name': 'Pour Score', 'url': BASE, 'inLanguage': 'en-GB', 'publisher': {'@id': org}},
-        # ponytail: add operatingSystem, installUrl and offers when the store pages are live and plans are decided.
-        {'@type': 'MobileApplication', 'name': 'Pour Score', 'url': BASE, 'description': HOME_DESC, 'inLanguage': 'en-GB',
-         'applicationCategory': 'EducationalApplication', 'publisher': {'@id': org},
+                {'@type': 'MobileApplication', 'name': 'Pour Score', 'url': BASE, 'description': HOME_DESC, 'inLanguage': 'en-GB',
+         'applicationCategory': 'EducationalApplication', 'operatingSystem': 'iOS', 'installUrl': 'https://apps.apple.com/app/id6819602549', 'publisher': {'@id': org},
          'featureList': ['Guided pours with a path that draws itself across the cup', 'Live tilt angle reading',
                          "Dry rehearsal with no milk", 'Milk texture lessons',
                          "Nine latte art patterns from monk's head to swan", 'Pour log with photo, streak and five tiers']},

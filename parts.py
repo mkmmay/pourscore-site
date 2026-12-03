@@ -6,10 +6,10 @@ APPLE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2
 PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20.5v-17c0-.59.34-1.11.84-1.35L13.69 12l-9.85 9.85c-.5-.25-.84-.76-.84-1.35zm13.81-5.38L6.05 21.34l8.49-8.49 2.27 2.27zm3.35-4.31c.34.27.59.69.59 1.19s-.22.9-.57 1.18l-2.29 1.32-2.5-2.5 2.5-2.5 2.27 1.31zM6.05 2.66l10.76 6.22-2.27 2.27-8.49-8.49z"/></svg>'
 
 # Paste the store links here at launch; every badge and header button on the site switches from "Coming soon" to a live link.
-APP_STORE_URL = ''
+APP_STORE_URL = 'https://apps.apple.com/app/id6819602549'
 PLAY_URL = ''
-_STORES = [(APPLE, 'App Store', APP_STORE_URL, 'Download on the', 'Coming soon on the'),
-           (PLAY, 'Google Play', PLAY_URL, 'Get it on', 'Coming soon on')]
+_STORES = [s for s in [(APPLE, 'App Store', APP_STORE_URL, 'Download on the', 'Coming soon on the'),
+           (PLAY, 'Google Play', PLAY_URL, 'Get it on', 'Coming soon on')] if s[2]]  # live stores only
 
 
 def _badge(icon, name, url, live, soon):

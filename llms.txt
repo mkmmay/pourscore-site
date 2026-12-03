@@ -1,6 +1,6 @@
 # Pour Score
 
-> Pour Score is a latte art coach app for home baristas. It guides each pour step by step, shows the angle of your jug live, and takes you from your first heart to a swan. It is in early access, with a UK launch on the App Store planned. For adults (18+).
+> Pour Score is a latte art coach app for home baristas. It guides each pour step by step, shows the angle of your jug live, and takes you from your first heart to a swan. It is on the App Store (https://apps.apple.com/app/id6819602549) in the UK, Australia and New Zealand, and free to start. For adults (18+).
 
 ## What it does
 
@@ -48,6 +48,7 @@ Adults (18+) with an espresso machine and a jug of milk, from new machine owners
 
 
 
+
 ## Latest tips
 
 - [Bubbly or Thin? How to Read Your Milk Before You Pour](https://pourscoreapp.com/tips/bubbly-or-thin-how-to-read-your-milk-before-you-pour/): Bubbly foam and thin milk fail in different ways. Here's how to tell which one you've got before you pour, and what to change on the next jug.
@@ -60,5 +61,6 @@ Adults (18+) with an espresso machine and a jug of milk, from new machine owners
 ## Contact
 
 - Support: support@pourscoreapp.com
-- Early access list: https://pourscoreapp.com/#start
+- App Store: https://apps.apple.com/app/id6819602549
+- Email list (news and weekly tip): https://pourscoreapp.com/#start
 - Instagram and TikTok: @pourscoreapp

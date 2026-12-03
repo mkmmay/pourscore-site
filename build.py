@@ -83,6 +83,7 @@ def page(title, desc, body, current, root, wide=False, ld=(), tab=None):
 {share}<link rel="icon" href="{root}favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" href="{root}favicon-192.png" sizes="192x192">
 <link rel="apple-touch-icon" href="{root}apple-touch-icon.png">
+<meta name="apple-itunes-app" content="app-id=6819602549">
 <link rel="stylesheet" href="{root}{v("style.css")}">
 {extra}
 </head>
