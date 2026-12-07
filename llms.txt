@@ -1,6 +1,6 @@
 # Pour Score
 
-> Pour Score is a latte art coach app for home baristas. It guides each pour step by step, shows the angle of your jug live, and takes you from your first heart to a swan. It is on the App Store (https://apps.apple.com/app/id6819602549) in the UK, Australia and New Zealand, and free to start. For adults (18+).
+> Pour Score is a latte art coach app for home baristas. It guides each pour step by step, shows the angle of your jug live, and takes you from your first heart to a swan. It is on the App Store (https://apps.apple.com/app/id6819602549) and free to get started. For adults (18+).
 
 ## What it does
 

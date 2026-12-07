@@ -198,7 +198,7 @@ def faq():
          "Pour Score has five tiers: Beginner, Home Pourer, Confident, Café Ready and Barista. Each one unlocks as you log pours, and you cannot be ranked against anyone. "
          "Your tier moves when your pours do."),
         ('Is Pour Score available now?',
-         "Yes. Pour Score is on the App Store in the UK, Australia and New Zealand, and free to start. "
+         "Yes. Pour Score is on the App Store and free to get started. "
          "<a href=\"https://apps.apple.com/app/id6819602549\">Get it on the App Store</a>."),
     ]
 

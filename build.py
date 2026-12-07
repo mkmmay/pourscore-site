@@ -36,7 +36,7 @@ def v(name):
 BASE = 'https://pourscoreapp.com/'
 # Search Console ownership, second method (the first is googlecc591ae8fcff4c2f.html in the site root). Keep both.
 GOOGLE_VERIFY = 'OoHxtDR82EIO0-OP8ReTyXgVBRHtZ3T2AelK3DLApL4'
-PATHS = {'home': '', 'features': 'features/', 'support': 'support/', 'privacy': 'privacy/', 'terms': 'terms/', 'security': 'security/',
+PATHS = {'home': '', 'features': 'features/', 'support': 'support/', 'privacy': 'privacy/', 'terms': 'terms/', 'security': 'security/', 'report-image': 'report-image/',
          'patterns': seo.HUB, 'learn': seo.LEARN, 'faq': seo.FAQ,
          'fr-privacy': 'fr/privacy/', 'fr-terms': 'fr/terms/'}  # French legal pages for Quebec (Canada opening, Dec 2026)
 FR_PAIR = {'privacy': 'fr-privacy', 'terms': 'fr-terms'}
@@ -108,7 +108,7 @@ def page(title, desc, body, current, root, wide=False, ld=(), tab=None, lang='en
 <div class="fabout"><b>Pour Score</b><br>&copy; 2026 Pour Score. Marlon Kazim May, trading as Pour Score.</div>
 <nav aria-label="Learn"><span class="fh">Learn</span><a href="{root}{seo.HUB}">Patterns</a><a href="{root}{seo.LEARN}">Learn latte art</a><a href="{root}{seo.FAQ}">Questions</a>{'<a href="' + root + blog.HUB + '">Tips</a>' if POSTS else ''}</nav>
 <nav aria-label="Pour Score"><span class="fh">Pour Score</span><a href="{root}features/">Features</a><a href="{root}support/">Support</a><a href="{root}security/">Security</a></nav>
-<nav aria-label="Legal"><span class="fh">Legal</span><a href="{root}privacy/">Privacy</a><a href="{root}terms/">Terms</a></nav>
+<nav aria-label="Legal"><span class="fh">Legal</span><a href="{root}privacy/">Privacy</a><a href="{root}terms/">Terms</a><a href="{root}report-image/">Report an image</a></nav>
 <nav aria-label="Follow"><span class="fh">Follow</span><a href="https://www.instagram.com/pourscoreapp/" rel="me noopener">Instagram</a><a href="https://www.tiktok.com/@pourscoreapp" rel="me noopener">TikTok</a></nav>
 </div></footer>
 {tail}
@@ -121,6 +121,7 @@ LEGAL_DESC = {
     'privacy': 'How Pour Score collects, uses and protects your data, your rights under UK GDPR, and how to contact us.',
     'terms': 'The terms for using Pour Score: accounts, acceptable use and community content.',
     'security': 'How to report a security problem in the Pour Score app or website, and what to expect when you do.',
+    'report-image': 'How to ask Pour Score to remove an intimate image of you shared without consent, and what happens next.',
 }
 
 
@@ -259,6 +260,7 @@ if (LEGAL / 'Pour_Score_Privacy_Policy_fr.md').exists():  # French copies, AI tr
           "Les conditions d'utilisation de Pour Score : comptes, utilisation acceptable et contenu de la communauté.")
 (HERE / 'security').mkdir(exist_ok=True)
 legal('Pour_Score_Security_Page.md', 'Report a security issue', 'security')
+legal('Pour_Score_Report_Image_Page.md', 'Report an intimate image', 'report-image')
 
 # 404 page: GitHub Pages serves 404.html for any missing path, so every link and asset is root-absolute.
 (HERE / '404.html').write_text(page('Page not found | Pour Score', 'That page does not exist.',
