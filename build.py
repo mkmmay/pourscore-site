@@ -37,7 +37,10 @@ BASE = 'https://pourscoreapp.com/'
 # Search Console ownership, second method (the first is googlecc591ae8fcff4c2f.html in the site root). Keep both.
 GOOGLE_VERIFY = 'OoHxtDR82EIO0-OP8ReTyXgVBRHtZ3T2AelK3DLApL4'
 PATHS = {'home': '', 'features': 'features/', 'support': 'support/', 'privacy': 'privacy/', 'terms': 'terms/', 'security': 'security/',
-         'patterns': seo.HUB, 'learn': seo.LEARN, 'faq': seo.FAQ}
+         'patterns': seo.HUB, 'learn': seo.LEARN, 'faq': seo.FAQ,
+         'fr-privacy': 'fr/privacy/', 'fr-terms': 'fr/terms/'}  # French legal pages for Quebec (Canada opening, Dec 2026)
+FR_PAIR = {'privacy': 'fr-privacy', 'terms': 'fr-terms'}
+FR_PAIR.update({v_: k for k, v_ in list(FR_PAIR.items())})
 POSTS = blog.load()
 if POSTS:  # /tips/ exists only once there is a published post
     PATHS['tips'] = blog.HUB
@@ -47,7 +50,7 @@ SUBS['{pattern_tiles}'] = seo.tiles(PATTERNS, ORDER, '../latte-art-patterns/')
 SUBS['{cupdefs}'] = f'<svg class="cupdefs" width="0" height="0" aria-hidden="true" focusable="false">{seo.CUP_DEFS}</svg>'
 
 
-def page(title, desc, body, current, root, wide=False, ld=(), tab=None):
+def page(title, desc, body, current, root, wide=False, ld=(), tab=None, lang='en-GB'):
     nav = ''.join(
         f'<a href="{root}{href}"{" aria-current=page" if key == current else ""}>{label}</a>'
         for key, href, label in [('features', 'features/', 'Features'), ('patterns', seo.HUB, 'Patterns'), ('learn', seo.LEARN, 'Learn'), ('support', 'support/', 'Support')]
@@ -65,6 +68,10 @@ def page(title, desc, body, current, root, wide=False, ld=(), tab=None):
                  f'<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">\n'
                  f'<meta property="og:image:alt" content="Pour Score: turn practice into art you are proud of">\n'
                  f'<meta name="twitter:card" content="summary_large_image">\n')
+        if current in FR_PAIR:  # English and French legal pages point at each other
+            en, fr = sorted((current, FR_PAIR[current]), key=lambda k: k.startswith('fr-'))
+            share += (f'<link rel="alternate" hreflang="en-GB" href="{BASE}{PATHS[en]}">\n<link rel="alternate" hreflang="fr-CA" href="{BASE}{PATHS[fr]}">\n'
+                      f'<link rel="alternate" hreflang="x-default" href="{BASE}{PATHS[en]}">\n')
     else:
         share = '<meta name="robots" content="noindex">\n'
     open_, close_ = ('', '') if wide else ('<div class="wrap">', '</div>')
@@ -72,7 +79,7 @@ def page(title, desc, body, current, root, wide=False, ld=(), tab=None):
     for block in [ld] if isinstance(ld, dict) else ld:
         share += '<script type="application/ld+json">' + json.dumps(block, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
     return f'''<!doctype html>
-<html lang="en-GB">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -123,7 +130,7 @@ def meta_card(html):
     if not m:
         return '', html
     cells = ''.join(
-        f'<div{" class=w2" if label in ("Operator", "Address") else ""}><span class="ml">{label}</span><b>{value}</b></div>'
+        f'<div{" class=w2" if label in ("Operator", "Address", "Exploitant", "Adresse") else ""}><span class="ml">{label}</span><b>{value}</b></div>'
         for label, value in re.findall(r'<strong>([^<]+):</strong> (.*?)(?:<br />\n|</p>)', m.group(1), re.S))
     return f'<div class="meta">{cells}</div>\n', html[m.end():]
 
@@ -135,7 +142,7 @@ def contents(html):
     def put(m):
         nonlocal links
         text = re.sub(r'<[^>]+>', '', m.group(1))
-        base = re.sub(r'[^a-z0-9]+', '-', re.sub(r'^\d+\.\s*', '', text).lower()).strip('-') or 'section'
+        base = re.sub(r'[^a-z0-9]+', '-', re.sub(r'^\d+\.\s*', '', __import__('unicodedata').normalize('NFKD', text).encode('ascii', 'ignore').decode()).lower()).strip('-') or 'section'
         slug_, n = base, 2
         while slug_ in seen:
             slug_, n = f'{base}-{n}', n + 1
@@ -146,7 +153,7 @@ def contents(html):
     return html, f'<nav class="jumpbar" aria-label="Sections on this page">{links}</nav>\n' if len(seen) > 2 else ''
 
 
-def legal(md_name, title, slug):
+def legal(md_name, title, slug, lang='en-GB', desc=None):
     text = (LEGAL / md_name).read_text()
     text = re.sub(r'^# .*\n', '', text, count=1)  # the page supplies its own <h1>
     text = text.replace('{{ADDRESS}}', ADDRESS)
@@ -158,8 +165,9 @@ def legal(md_name, title, slug):
     html, bar = contents(html)
     body = (f'<div class="legal-grid">\n<div class="pagehead"><p class="kicker">Pour Score</p>\n<h1>{title}</h1></div>\n'
             f'{meta}{bar}<div class="legal-body">\n{html}</div>\n</div>')
-    out = HERE / slug / 'index.html'
-    out.write_text(page(f'{title} | Pour Score', LEGAL_DESC[slug], body, slug, '../', tab=slug))
+    out = HERE / PATHS[slug] / 'index.html'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(page(f'{title} | Pour Score', desc or LEGAL_DESC[slug], body, slug, '../' * PATHS[slug].count('/'), tab=slug.removeprefix('fr-'), lang=lang))
 
 
 def fill(src, root=''):
@@ -244,6 +252,11 @@ _s = support_cards('../')
     'support', '../', ld=seo.crumbs(('Home', ''), ('Support', 'support/')), tab='support'))
 legal('Pour_Score_Privacy_Policy.md', 'Privacy Policy', 'privacy')
 legal('Pour_Score_Terms_of_Service.md', 'Terms of Service', 'terms')
+if (LEGAL / 'Pour_Score_Privacy_Policy_fr.md').exists():  # French copies, AI translation, lawyer check after launch
+    legal('Pour_Score_Privacy_Policy_fr.md', 'Politique de confidentialité', 'fr-privacy', 'fr-CA',
+          'Comment Pour Score recueille, utilise et protège vos données, vos droits et comment nous joindre.')
+    legal('Pour_Score_Terms_of_Service_fr.md', "Conditions d'utilisation", 'fr-terms', 'fr-CA',
+          "Les conditions d'utilisation de Pour Score : comptes, utilisation acceptable et contenu de la communauté.")
 (HERE / 'security').mkdir(exist_ok=True)
 legal('Pour_Score_Security_Page.md', 'Report a security issue', 'security')
 
