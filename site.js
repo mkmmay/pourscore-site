@@ -198,7 +198,7 @@
   run();
 })();
 
-// Early access form: posts to the waitlist edge function; ?s= shows the result of the email links.
+// Email list form: posts to the waitlist edge function; ?s= shows the result of the email links.
 (function () {
   var f = document.getElementById('early-access');
   if (!f) return;
@@ -209,7 +209,7 @@
   var flag = function (input, box, text) { box.textContent = text; input.setAttribute('aria-invalid', 'true'); input.focus(); };
   var clear = function () { emailErr.textContent = consentErr.textContent = ''; f.email.removeAttribute('aria-invalid'); f.consent.removeAttribute('aria-invalid'); };
   f.email.addEventListener('input', clear); f.consent.addEventListener('change', clear);
-  var status = { confirmed: 'You are on the list. We will email you when early access opens.',
+  var status = { confirmed: 'You are on the list. We will email you with Pour Score news.',
     unsubscribed: 'You have been removed from the list.',
     invalid: 'That link has expired or was already used. Sign up again below.' };
   var s = new URLSearchParams(location.search).get('s');
@@ -217,7 +217,7 @@
   if (s === 'confirmed') {
     f.classList.add('done');
     f.querySelector('h3').textContent = 'You are on the list';
-    say('Thanks for signing up. We will email you as soon as early access opens, and again when Pour Score is live.');
+    say('Thanks for signing up. We will email you with Pour Score news and new features.');
   }
   f.addEventListener('submit', function (e) {
     e.preventDefault();
