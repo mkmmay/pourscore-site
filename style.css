@@ -8,7 +8,7 @@
   --ink2: #C9B9AE;
   --muted: #A2928A;
   --accent: #E4572E;
-  --accent-text: #EE6A43;  /* orange for small text on dark: 5.3:1 on the card tone, where --accent is 4.4:1 */
+  --accent-text: #F68862;  /* orange for small text on dark: 6.7:1 on the card tone and 5:1 on the most orange-tinted tiles, where --accent is 4.4:1 and 3.9:1 */
   --accent-hover: #F07A50;
   --on-accent: #14100E;
   --cream: #FFF6EC;
@@ -216,6 +216,8 @@ code { font: 500 .86em 'IBM Plex Mono', monospace; color: var(--ink); background
 .meta b { color: var(--ink); font-weight: 500; font-size: 15px; line-height: 1.4; display: block; }
 .legal-grid { display: block; }
 .legal-body > :first-child { margin-top: 24px; }
+main .wrap > :is(p, ul, ol), .legal-body :is(p, li), details.qa p, .fbub p { max-width: 35em; }  /* about 75 characters a line; the page column is wider */
+p, li { text-wrap: pretty; }
 .legal-body hr { margin: 28px 0; }
 
 /* support cards (home Support section and the Support page) */
@@ -257,7 +259,7 @@ code { font: 500 .86em 'IBM Plex Mono', monospace; color: var(--ink); background
   .legal-grid { display: grid; grid-template-columns: 210px minmax(0, 1fr); column-gap: 56px; align-items: start; }
   .legal-grid > .jumpbar { grid-column: 1; grid-row: 1 / span 3; position: sticky; top: calc(var(--hh, 65px) + 16px); flex-direction: column; gap: 1px; overflow-y: auto; max-height: calc(100vh - var(--hh, 65px) - 40px); margin: 0; padding: 4px; border: 0; border-radius: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .legal-grid > .jumpbar a { min-height: 0; padding: 9px 12px; border-radius: 10px; font: 400 13.5px/1.35 'Archivo', sans-serif; letter-spacing: 0; text-transform: none; white-space: normal; }
-  .legal-grid > .jumpbar a[aria-current] { background: rgba(var(--tab), .18); box-shadow: inset 2px 0 0 rgb(var(--tab)); }
+  .legal-grid > .jumpbar a[aria-current] { background: rgba(var(--tab), .18); box-shadow: inset 0 0 0 1px rgba(var(--tab), .8); }
   .legal-grid > :not(.jumpbar) { grid-column: 2; }
   .legal-body h2[id] { scroll-margin-top: calc(var(--hh, 65px) + 24px); }
 }
