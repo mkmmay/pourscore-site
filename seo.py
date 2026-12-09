@@ -249,10 +249,11 @@ def home_ld():
     return {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Organization', '@id': org, 'name': 'Pour Score', 'url': BASE, 'logo': BASE + 'apple-touch-icon.png',
          'email': 'support@pourscoreapp.com',
-         'sameAs': ['https://www.instagram.com/pourscoreapp/', 'https://www.tiktok.com/@pourscoreapp']},
+         'sameAs': ['https://apps.apple.com/app/id6819602549', 'https://www.instagram.com/pourscoreapp/', 'https://www.tiktok.com/@pourscoreapp']},
         {'@type': 'WebSite', 'name': 'Pour Score', 'url': BASE, 'inLanguage': 'en-GB', 'publisher': {'@id': org}},
                 {'@type': 'MobileApplication', 'name': 'Pour Score', 'url': BASE, 'description': HOME_DESC, 'inLanguage': 'en-GB',
-         'applicationCategory': 'EducationalApplication', 'operatingSystem': 'iOS', 'installUrl': 'https://apps.apple.com/app/id6819602549', 'publisher': {'@id': org},
+         'applicationCategory': 'EducationalApplication', 'operatingSystem': 'iOS', 'installUrl': 'https://apps.apple.com/app/id6819602549', 'downloadUrl': 'https://apps.apple.com/app/id6819602549',
+         'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'GBP'}, 'publisher': {'@id': org},
          'featureList': ['Guided pours with a path that draws itself across the cup', 'Live tilt angle reading',
                          "Dry rehearsal with no milk", 'Milk texture lessons',
                          "Nine latte art patterns from monk's head to swan", 'Pour log with photo, streak and five tiers']},
