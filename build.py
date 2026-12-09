@@ -243,7 +243,7 @@ if POSTS:
     write(blog.HUB, 'tips', '../', blog.index_page(POSTS), 'learn')
     for _p in POSTS:
         write(f'{blog.HUB}{_p["slug"]}/', f'tip-{_p["slug"]}', '../../', blog.post_page(_p, POSTS), 'learn')
-_s = support_cards('../')
+_s = {k: v.replace('<h3>', '<h2>').replace('</h3>', '</h2>') for k, v in support_cards('../').items()}  # /support/ has no section heading above the cards, so they are h2 there
 (HERE / 'support').mkdir(exist_ok=True)
 (HERE / 'support' / 'index.html').write_text(page(
     'Support: Help, Contact, Delete Your Account | Pour Score',

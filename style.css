@@ -8,6 +8,7 @@
   --ink2: #C9B9AE;
   --muted: #A2928A;
   --accent: #E4572E;
+  --accent-text: #EE6A43;  /* orange for small text on dark: 5.3:1 on the card tone, where --accent is 4.4:1 */
   --accent-hover: #F07A50;
   --on-accent: #14100E;
   --cream: #FFF6EC;
@@ -16,7 +17,7 @@
   --r-control: 12px; --r-card: 14px; --r-feature: 22px;
   /* page colour (rgb for glows and edges, tint for small text): orange by default, each guide borrows an app tab's colour.
      The tints are the colour mixed 55% toward cream, so kickers stay above 4.5:1 even on the strongest glow. */
-  --tab: 228, 87, 46; --tabtext: var(--accent);
+  --tab: 228, 87, 46; --tabtext: var(--accent-text);
 }
 body.t-learn { --tab: 184, 86, 110; --tabtext: #D9A8AF; }
 body.t-support, body.t-security { --tab: 110, 140, 170; --tabtext: #B8C1CA; }  /* slate blue */
@@ -32,7 +33,7 @@ body {
   color: var(--ink2);
   font: 16px/1.6 'Archivo', system-ui, sans-serif;
 }
-a { color: var(--accent); }
+a { color: var(--accent-text); }
 [id] { scroll-margin-top: calc(var(--hh, 68px) + 16px); }
 .wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
 header .wrap, footer .wrap { max-width: 1120px; }
@@ -44,7 +45,7 @@ header .wrap { display: flex; align-items: center; justify-content: space-betwee
 .brand img { width: 28px; height: 28px; border-radius: 22%; }
 header nav { display: flex; align-items: center; gap: 2px; font: 500 12px/1 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
 header nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: var(--ink2); text-decoration: none; }
-header nav a:hover, header nav a[aria-current] { color: var(--accent); }
+header nav a:hover, header nav a[aria-current] { color: var(--accent-text); }
 .hstores { display: flex; gap: 8px; }
 .hs { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 14px 0 12px; border-radius: 999px; border: 1px solid var(--line); background: rgba(244,236,228,.06); color: var(--ink); text-decoration: none; font: 600 13px/1 'Archivo', sans-serif; white-space: nowrap; transition: background .2s, color .2s, border-color .2s; }
 .hs svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
@@ -86,7 +87,7 @@ main:focus { outline: none; }
 @media (hover:hover) and (pointer:fine) { .btn:hover { background: var(--accent-hover); transform: translateY(-2px); } }
 .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .btn.sm { padding: 11px 18px; font-size: 14px; }
-.final { margin: 40px 0 0; border-radius: 36px; padding: 80px 24px; text-align: center; background: radial-gradient(70% 90% at 50% 0%, var(--accent) 0%, #9A3A1C 36%, #2a130b 100%); position: relative; overflow: hidden; }
+.final { margin: 40px 0 0; border-radius: 36px; padding: 80px 24px; text-align: center; background: radial-gradient(70% 90% at 50% 0%, #D84E28 0%, #9A3A1C 30%, #2a130b 100%); position: relative; overflow: hidden; }
 .final h2 { color: var(--cream); font-size: clamp(30px, 4.2vw, 50px); line-height: 1.06; margin: 0 0 12px; }
 .final p { color: var(--cream); font-size: 19px; margin: 0 auto 28px; max-width: 520px; }
 .final .btn { background: var(--bg); color: var(--ink); }
@@ -112,7 +113,7 @@ body.sub main::before { content: ""; position: absolute; left: 0; right: 0; top:
 
 
 /* glass bubble (features page, and the Heart guide on the patterns page) */
-.num { font: 500 13px/1 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--accent); margin-bottom: 14px; display: block; }
+.num { font: 500 13px/1 'IBM Plex Mono', monospace; letter-spacing: .12em; color: var(--accent-text); margin-bottom: 14px; display: block; }
 .fbub { padding: 36px 36px 30px; }
 main .fbub h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 12px; }
 .fbub > p { font-size: 18px; margin: 0; }
@@ -200,7 +201,7 @@ main .fbub h2 { font-size: clamp(28px, 3.4vw, 40px); margin: 0 0 12px; }
 .rail { list-style: none; margin: 14px 0; padding: 0; display: grid; gap: 10px; counter-reset: s; }
 .rail li { counter-increment: s; position: relative; padding-left: 40px; }
 .rail li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: .3em; font: 500 12px/1 'IBM Plex Mono', monospace; letter-spacing: .08em; color: var(--tabtext); }
-.note { border: 1px solid var(--line); border-left: 3px solid rgb(var(--tab)); background: var(--card); border-radius: var(--r-control); padding: 14px 18px; margin: 20px 0; }
+.note { border: 1px solid rgba(var(--tab), .5); background: var(--card); border-radius: var(--r-control); padding: 14px 18px; margin: 20px 0; }
 code { font: 500 .86em 'IBM Plex Mono', monospace; color: var(--ink); background: rgba(244,236,228,.08); border-radius: 6px; padding: 2px 6px; }
 
 /* drinks table: real table on desktop, one card per drink on a phone */
@@ -220,17 +221,17 @@ code { font: 500 .86em 'IBM Plex Mono', monospace; color: var(--ink); background
 /* support cards (home Support section and the Support page) */
 .sgrid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .scard { border: 1px solid transparent; border-radius: var(--r-feature); padding: 26px; }
-.scard h3 { color: var(--ink); font-size: 18px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 14px; }
+.scard :is(h2, h3) { color: var(--ink); font-size: 18px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 14px; }
 .scard .ic { width: 46px; height: 46px; border-radius: var(--r-card); background: rgba(228,87,46,.14); display: grid; place-items: center; margin-bottom: 22px; }
 .scard .ic svg { width: 24px; height: 24px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .scard .mail { color: var(--ink); font-weight: 600; font-size: 17px; text-decoration: none; border-bottom: 1px solid rgba(228,87,46,.55); overflow-wrap: anywhere; transition: color .2s; }
-.scard .mail:hover { color: var(--accent); }
+.scard .mail:hover { color: var(--accent-text); }
 .scard address { font-style: normal; font-size: 15px; line-height: 1.65; }
 .scard.del { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.9fr; gap: 40px; align-items: center; }
 .scard.del p { margin: 0; font-size: 15.5px; }
 .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; counter-reset: step; }
 .steps li { counter-increment: step; border: 1px solid var(--line); border-radius: var(--r-card); padding: 18px 16px; font-size: 14.5px; line-height: 1.5; }
-.steps li::before { content: counter(step, decimal-leading-zero); display: block; font: 500 12px/1 'IBM Plex Mono', monospace; letter-spacing: .1em; color: var(--accent); margin-bottom: 12px; }
+.steps li::before { content: counter(step, decimal-leading-zero); display: block; font: 500 12px/1 'IBM Plex Mono', monospace; letter-spacing: .1em; color: var(--accent-text); margin-bottom: 12px; }
 .steps b { color: var(--ink); }
 .sgrid.two { grid-template-columns: repeat(2, 1fr); }
 .sgrid.two .scard:not(.del) { display: flex; flex-direction: column; }
@@ -325,7 +326,7 @@ details.qa > p:last-child { margin-bottom: 20px; }
 /* delete-account steps fold away on the home page; the Support page keeps them open */
 .dsteps summary { cursor: pointer; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 44px; color: var(--ink); font-weight: 600; }
 .dsteps summary::-webkit-details-marker { display: none; }
-.dsteps summary::after { content: "+"; flex: none; font: 500 20px/1 'IBM Plex Mono', monospace; color: var(--accent); transition: transform .2s cubic-bezier(.23,1,.32,1); }
+.dsteps summary::after { content: "+"; flex: none; font: 500 20px/1 'IBM Plex Mono', monospace; color: var(--accent-text); transition: transform .2s cubic-bezier(.23,1,.32,1); }
 .dsteps[open] summary::after { transform: rotate(45deg); }
 .dsteps summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
 .dsteps .steps { margin-top: 14px; }

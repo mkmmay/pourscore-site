@@ -5,7 +5,7 @@ body.wide .wrap { max-width: 1120px; }
 body.wide main { padding: 0; }
 .wide h1 { font-size: clamp(40px, 6.4vw, 76px); letter-spacing: -.03em; line-height: 1.02; margin: 0 0 20px; text-wrap: balance; }
 .wide h2 { font-size: clamp(30px, 4.2vw, 50px); letter-spacing: -.025em; line-height: 1.06; margin: 0 0 16px; text-wrap: balance; }
-.wide h2 em, .wide h1 em { font-style: normal; color: var(--accent); }
+.wide h2 em, .wide h1 em { font-style: normal; color: var(--accent-text); }
 .sec { padding: 96px 0; position: relative; }
 .sec-head { max-width: 640px; margin-bottom: 48px; }
 .sec-head p { font-size: 18px; margin: 0; }
@@ -88,7 +88,7 @@ body.wide main { padding: 0; }
 .row { display: flex; align-items: center; gap: 10px; background: #1E1815; border: 1px solid var(--line); border-radius: var(--r-control); padding: 9px; margin-top: 8px; }
 .row img { width: 32px; height: 32px; border-radius: 8px; background: #2a211c; padding: 3px; }
 .row b { display: block; font-size: 12px; color: var(--ink); }
-.row i { font-style: normal; font-size: 10px; color: var(--muted); }
+.row i { font-style: normal; font-size: 11px; color: var(--muted); }
 .row .tag { margin-left: auto; }
 .row .tag:first-child { margin-left: 0; }
 .tag { font: 500 8px/1 'IBM Plex Mono', monospace; letter-spacing: .08em; text-transform: uppercase; padding: 4px 6px; border-radius: 6px; background: rgba(228,87,46,.16); color: var(--accent); }
@@ -126,7 +126,7 @@ body.wide main { padding: 0; }
 .fcard .ic svg { width: 24px; height: 24px; stroke: var(--accent); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .fcard h3 { color: var(--ink); font-size: 22px; margin: 0 0 8px; letter-spacing: -.01em; }
 .fcard p { margin: 0 0 auto; font-size: 15.5px; }
-.more { margin-top: 20px; font: 500 12px/1 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.more { margin-top: 20px; font: 500 12px/1 'IBM Plex Mono', monospace; letter-spacing: .1em; text-transform: uppercase; color: var(--accent-text); }
 .fcard:hover .more { letter-spacing: .14em; }
 .wide .more-row { margin-top: 32px; text-align: center; }
 
@@ -137,7 +137,7 @@ body.wide main { padding: 0; }
 .rung:nth-child(1) { height: var(--h1); --d: 0s; } .rung:nth-child(2) { height: var(--h2); --d: .12s; } .rung:nth-child(3) { height: var(--h3); --d: .24s; } .rung:nth-child(4) { height: var(--h4); --d: .36s; } .rung:nth-child(5) { height: var(--h5); --d: .48s; }
 .rung.on { border-color: rgba(228,87,46,.65); } .rung.on::before { opacity: 1; }
 .rung.done { border-color: rgba(228,87,46,.3); }
-.rung.on .mono, .rung.done .mono { color: var(--accent); }
+.rung.on .mono, .rung.done .mono { color: var(--accent-text); }
 /* bars start short and rise to their height, one after another, when the ladder scrolls in */
 .js .ladder .rung { height: 52px; transition: height .6s cubic-bezier(.16,1,.3,1) var(--d), border-color .5s; }
 .js .ladder.in .rung:nth-child(1) { height: var(--h1); } .js .ladder.in .rung:nth-child(2) { height: var(--h2); } .js .ladder.in .rung:nth-child(3) { height: var(--h3); } .js .ladder.in .rung:nth-child(4) { height: var(--h4); } .js .ladder.in .rung:nth-child(5) { height: var(--h5); }
@@ -178,7 +178,7 @@ body.wide main { padding: 0; }
 /* words light up one by one as the heading scrolls into view (site.js splits them) */
 .js [data-words] .w { color: #8c7d74; transition: color .35s; }
 .js [data-words] .w.lit { color: var(--ink); }
-.js [data-words] em .w.lit { color: var(--accent); }
+.js [data-words] em .w.lit { color: var(--accent-text); }
 
 
 /* support */
@@ -217,7 +217,7 @@ body.wide main { padding: 0; }
   .rung b { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; font-size: 15px; margin: 10px 0 0; }
   .rung p { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .js .tier-cap { display: block; min-height: 3.4em; margin: 16px 0 0; font-size: 15px; }
-  .tier-cap .mono { display: block; color: var(--accent); margin-bottom: 4px; }
+  .tier-cap .mono { display: block; color: var(--accent-text); margin-bottom: 4px; }
   .stats .s { padding: 14px 4px; }
   .stats strong { font-size: 24px; margin-bottom: 6px; }
   .stats span { display: block; font-size: 10px; letter-spacing: .03em; }

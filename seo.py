@@ -104,7 +104,7 @@ def drinks_table(drinks):
 
 def head(kicker, title, lead, wm, root='../'):
     """The glass page head: kicker, h1 and lead on a panel in the page colour, with a faint pattern as watermark."""
-    return (f'<div class="pagehead"><img class="wm" src="{root}patterns/{wm}.webp" width="480" height="480" alt="">'
+    return (f'<div class="pagehead"><img class="wm" src="{root}patterns/{wm}.webp" width="480" height="480" alt="" loading="lazy" decoding="async">'
             f'<p class="kicker">{kicker}</p>\n<h1>{title}</h1>\n<p class="lead">{lead}</p></div>')
 
 
@@ -114,7 +114,7 @@ def ladder(tier):
     return '<span class="lad" aria-hidden="true">' + ''.join(f'<i class="{"on" if j == i else "done" if j < i else ""}"></i>' for j in range(5)) + '</span>'
 
 
-CTA = '''<section class="final"><img class="l" src="../patterns/rosetta.webp" width="480" height="480" alt=""><img class="r" src="../patterns/heart.webp" width="480" height="480" alt="">
+CTA = '''<section class="final"><img class="l" src="../patterns/rosetta.webp" width="480" height="480" alt="" loading="lazy" decoding="async"><img class="r" src="../patterns/heart.webp" width="480" height="480" alt="" loading="lazy" decoding="async">
 <div class="inner"><h2>Practise it with Pour Score</h2>
 <p>Pour Score draws the path across your cup in time with the pour and shows your jug angle live. Rehearse the movement with an empty jug first, then pour. Free to start on the App Store.</p>
 <a class="btn" href="https://apps.apple.com/app/id6819602549">Download on the App Store</a></div></section>'''
