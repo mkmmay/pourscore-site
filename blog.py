@@ -43,7 +43,7 @@ assert 'each week' in TIP_CTA
 def post_page(p, posts=()):
     url = f'{HUB}{p["slug"]}/'
     words = len(p['body'].split())
-    meta = f'<p class="ml">{nice(p["date"])} &middot; {max(1, round(words / 200))} min read</p>'
+    meta = f'<p class="ml"><time datetime="{p["date"]}">{nice(p["date"])}</time> &middot; {max(1, round(words / 200))} min read</p>'
     more = [q for q in posts if q['slug'] != p['slug']][:3]  # newest three others: gives every post inbound links, not just the hub
     more = ('<h2>Keep reading</h2>\n<ul>\n' + ''.join(f'<li><a href="../{q["slug"]}/">{esc(q["title"])}</a></li>\n' for q in more) + '</ul>\n') if more else ''
     body = (f'{head("Pour Score &middot; Tips", esc(p["title"]), esc(p["description"]), p["art"], "../../")}\n{meta}\n{markdown.markdown(p["body"])}\n{more}{TIP_CTA}')

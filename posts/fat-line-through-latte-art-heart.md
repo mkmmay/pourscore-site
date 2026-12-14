@@ -1,6 +1,7 @@
 title: Why Your Latte Art Heart Has a Fat Line Through It
 description: A thick line down the middle of a latte art heart has one cause. Here is what causes it and how to draw a thin, straight line instead.
 date: 2026-10-12
+updated: 2026-10-20
 art: heart
 ---
 **A fat line through a latte art heart is almost always a height problem: the spout was too close to the surface when you drew through, so lift higher and draw the line faster.**

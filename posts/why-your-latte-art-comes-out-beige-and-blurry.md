@@ -1,6 +1,7 @@
 title: Why Your Latte Art Comes Out Beige and Blurry
 description: Beige, blurry latte art usually means the jug hovered at mid-height or came down slowly. Pour the base high, then drop in close fast and stay there.
 date: 2026-12-02
+updated: 2026-12-09
 art: heart
 ---
 **Beige, blurry latte art usually means the jug hovered at mid-height or came down from high to close too slowly, so pour the base from high, then drop in close quickly and stay close.**

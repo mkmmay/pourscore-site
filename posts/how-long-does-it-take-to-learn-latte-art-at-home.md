@@ -1,6 +1,7 @@
 title: How Long Does It Take to Learn Latte Art at Home?
 description: There's no honest number of weeks. Here's what actually decides how fast you get a readable pattern, and how to practise so you keep moving.
 date: 2026-11-18
+updated: 2026-11-25
 art: heart
 ---
 **There's no fixed time to learn latte art: how fast you improve depends on how often you pour, how good your milk is, and whether you change one thing at a time.**

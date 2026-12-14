@@ -37,7 +37,7 @@ BASE = 'https://pourscoreapp.com/'
 # Search Console ownership, second method (the first is googlecc591ae8fcff4c2f.html in the site root). Keep both.
 GOOGLE_VERIFY = 'OoHxtDR82EIO0-OP8ReTyXgVBRHtZ3T2AelK3DLApL4'
 PATHS = {'home': '', 'features': 'features/', 'support': 'support/', 'privacy': 'privacy/', 'terms': 'terms/', 'security': 'security/', 'report-image': 'report-image/',
-         'patterns': seo.HUB, 'learn': seo.LEARN, 'faq': seo.FAQ,
+         'patterns': seo.HUB, 'learn': seo.LEARN, 'faq': seo.FAQ, 'which': seo.WHICH,
          'fr-privacy': 'fr/privacy/', 'fr-terms': 'fr/terms/'}  # French legal pages for Quebec (Canada opening, Dec 2026)
 FR_PAIR = {'privacy': 'fr-privacy', 'terms': 'fr-terms'}
 FR_PAIR.update({v_: k for k, v_ in list(FR_PAIR.items())})
@@ -106,7 +106,7 @@ def page(title, desc, body, current, root, wide=False, ld=(), tab=None, lang='en
 {close_}</main>
 <footer><div class="wrap fgrid">
 <div class="fabout"><b>Pour Score</b><br>&copy; 2026 Pour Score. Marlon Kazim May, trading as Pour Score.</div>
-<nav aria-label="Learn"><span class="fh">Learn</span><a href="{root}{seo.HUB}">Patterns</a><a href="{root}{seo.LEARN}">Learn latte art</a><a href="{root}{seo.FAQ}">Questions</a>{'<a href="' + root + blog.HUB + '">Tips</a>' if POSTS else ''}</nav>
+<nav aria-label="Learn"><span class="fh">Learn</span><a href="{root}{seo.HUB}">Patterns</a><a href="{root}{seo.LEARN}">Learn latte art</a><a href="{root}{seo.FAQ}">Questions</a><a href="{root}{seo.WHICH}">Which app?</a>{'<a href="' + root + blog.HUB + '">Tips</a>' if POSTS else ''}</nav>
 <nav aria-label="Pour Score"><span class="fh">Pour Score</span><a href="{root}features/">Features</a><a href="{root}support/">Support</a><a href="{root}security/">Security</a></nav>
 <nav aria-label="Legal"><span class="fh">Legal</span><a href="{root}privacy/">Privacy</a><a href="{root}terms/">Terms</a><a href="{root}report-image/">Report an image</a></nav>
 <nav aria-label="Follow"><span class="fh">Follow</span><a href="https://www.instagram.com/pourscoreapp/" rel="me noopener">Instagram</a><a href="https://www.tiktok.com/@pourscoreapp" rel="me noopener">TikTok</a></nav>
@@ -239,6 +239,7 @@ def esc_attr(s):
 write(seo.HUB, 'patterns', '../', seo.patterns_page(PATTERNS, ORDER))
 write(seo.LEARN, 'learn', '../', seo.learn_page(), 'learn')
 write(seo.FAQ, 'faq', '../', seo.faq_page(), 'learn')
+write(seo.WHICH, 'which', '../', seo.which_page(), 'learn')
 if POSTS:
     write(blog.HUB, 'tips', '../', blog.index_page(POSTS), 'learn')
     for _p in POSTS:

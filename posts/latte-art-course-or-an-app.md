@@ -1,6 +1,7 @@
 title: Latte Art Course or an App? How to Choose
 description: Thinking about an online latte art course? Here is what a course gives you, what an app gives you, and how to choose if you practise at home.
 date: 2026-10-12
+updated: 2026-10-20
 art: tulip
 ---
 **Choose a class if you want a person to watch you pour, and choose an app like Pour Score if you have your own machine and want to practise at home most days.**

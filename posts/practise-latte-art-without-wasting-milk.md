@@ -1,6 +1,7 @@
 title: Three Ways to Practise Latte Art Without Wasting Milk
 description: You don't need a fridge full of milk to get better at latte art. Three ways to practise the movement, the rhythm and the pour with little or none.
 date: 2026-10-15
+updated: 2026-10-20
 art: rosetta
 ---
 **You can practise latte art without wasting milk by rehearsing the movement with an empty jug, drilling the wiggle on its own, or pouring something that is not milk.**

@@ -18,6 +18,7 @@ BASE = 'https://pourscoreapp.com/'
 HUB = 'latte-art-patterns/'
 LEARN = 'learn-latte-art/'
 FAQ = 'faq/'
+WHICH = 'which-latte-art-app/'
 NB = ' '  # keeps '100 ml' on one line in narrow tables
 LEVELS = {'beginner': 'Beginner', 'home_pourer': 'Home Pourer', 'confident': 'Confident', 'cafe_ready': 'Café Ready', 'barista': 'Barista'}
 TIERS = list(LEVELS.values())  # lowest tier first, used for the tier ladder
@@ -222,6 +223,7 @@ def learn_page():
 <p>Pour Score teaches nine patterns across five tiers, from the <a href="{pat('dot')}">monk's head</a> to the <a href="{pat('swan')}">swan</a>, each tier unlocked as you log pours. See <a href="../{HUB}">all nine latte art patterns</a> and the tier each one belongs to.</p>
 <h2>Practise without wasting milk</h2>
 <p>For latte art practice that costs no milk, rehearse the movement dry. In Pour Score's dry rehearsal a trace scrolls down the screen and you mirror it with an empty jug, so you can practise the rocking and the pull-through before you steam any milk. Rehearse in the evening, pour in the morning.</p>
+<p>Choosing between apps? See <a href="../{WHICH}">which kind of latte art app suits you</a>.</p>
 <h2>Common questions</h2>
 {questions}{CTA}'''
     ld = {'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
@@ -241,6 +243,79 @@ def faq_page():
         {'@type': 'Question', 'name': x['q'], 'acceptedAnswer': {'@type': 'Answer', 'text': strip(x['a'])}} for x in qs]}
     desc = 'Plain answers to common latte art questions: learning at home, practising without wasting milk, steaming milk, which pattern first, and course or app.'
     return 'Latte Art Questions Answered for Home Baristas | Pour Score', desc, body, [ld, crumbs(('Home', ''), ('Questions answered', FAQ))]
+
+
+def which_faq():
+    """(question, answer html) for /which-latte-art-app/. Kinds of app only: the brand book says never name a competitor in public copy."""
+    return [
+        ('Is there an app that can help me practise latte art?',
+         "Yes, and they do different jobs. Simulators let you pour virtual milk on a screen. Practice journals keep a record of your real pours. "
+         "Photo scorers mark a finished cup. A coach, such as Pour Score, guides the pour you make with real milk."),
+        ('What is the best app to learn latte art?',
+         "It depends which job you need done. To play with flow and wiggle with no milk, a simulator. To track progress, a journal. "
+         "To be guided through a real pour as you make it, a coach. Pour Score is a coach, on the App Store for iPhone."),
+        ('Can I practise latte art without milk?',
+         "Yes. A simulator lets you pour on a screen. In Pour Score, dry rehearsal has you follow a moving path with an empty jug, "
+         "so you rehearse the movement before you steam any milk."),
+        ('Is there a free latte art app?',
+         "Many simulators are free. Pour Score has a free plan: the monk's head and the heart in full."),
+        ('Is there a latte art app for Android?',
+         "Pour Score is on the App Store for iPhone only, with no Android version yet. Simulators from other makers run on Android and in a web browser."),
+        ('Do latte art apps score your pour?',
+         "Some do, from a photo of the finished cup. Pour Score gives a star score out of 5, never a mark out of 100, and never ranks you against anyone."),
+    ]
+
+
+def which_page():
+    """(title, description, body, json-ld) for which-latte-art-app/ (root ../). Compares the four KINDS of latte art app, naming no product:
+    the brand book (section 1) says never name a competitor in public copy. Pour Score's own facts come from section 4 of the brand book."""
+    rows = [
+        ('Simulator or game', 'You pour virtual milk on a screen with a finger, a pen or a mouse.',
+         'Getting a feel for flow and wiggle, with no milk at all.', 'Show you your own jug, cup or milk.'),
+        ('Practice journal', 'You photograph each real pour and log the milk, the cup and the pattern.',
+         'Seeing your progress over weeks.', 'Guide you while you pour.'),
+        ('Photo scorer', 'You photograph a finished cup and get a mark back.',
+         'A quick verdict on a pour you have already made.', 'Guide the pour itself. They judge a cup you have already poured.'),
+        ('Live coach', 'It guides the real pour as you make it, using your phone as a jug-angle sensor and a path to follow.',
+         'A home barista who cannot pour a heart yet.', 'Replace the machine. You still need an espresso machine and milk.'),
+    ]
+    tbl = ('<div class="table cards"><table role="table"><thead><tr role="row"><th role="columnheader">Kind</th><th role="columnheader">What it does</th>'
+           '<th role="columnheader">Good for</th><th role="columnheader">Cannot do</th></tr></thead><tbody>'
+           + ''.join(f'<tr role="row"><td role="cell" data-k="name">{esc(a)}</td><td role="cell" data-k="new"><span class="mm">What it does: </span>{esc(b)}</td>'
+                     f'<td role="cell" data-k="move"><span class="mm">Good for: </span>{esc(c)}</td><td role="cell" data-k="move"><span class="mm">Cannot do: </span>{esc(d)}</td></tr>'
+                     for a, b, c, d in rows) + '</tbody></table></div>')
+    qs = which_faq()
+    questions = ''.join(f'<h3>{esc(q)}</h3>\n<p>{a}</p>\n' for q, a in qs)
+    lead = 'Four kinds of latte art app, what each is good for, and how to choose. Compared by what they do, not by name.'
+    body = f"""{head('Pour Score &middot; Compare', 'Which latte art app is right for you?', lead, 'tulip')}
+<p><strong>Pick a simulator to play, a practice journal to track real pours, a photo scorer for a verdict, or a coach to be guided through the pour itself. Pour Score is a coach, for iPhone.</strong></p>
+<p>Most latte art apps do one of four jobs. Knowing which one you need saves you downloading three.</p>
+<h2>The four kinds of latte art app</h2>
+{tbl}
+<h2>How to choose</h2>
+<ol>
+<li><strong>Do you own an espresso machine with a steam wand?</strong> If not, a simulator is the honest answer. Pour Score is built for people with a machine. It is not for pod machines or milk-only automatic machines.</li>
+<li><strong>Can you pour a heart yet?</strong> If not, you need guidance during the pour more than a record after it.</li>
+<li><strong>Do you want a mark or a method?</strong> A mark says how the last cup went. A method says what to do with the next one.</li>
+<li><strong>iPhone or Android?</strong> Pour Score is on the App Store for iPhone only, with no Android version yet.</li>
+</ol>
+<h2>What to check before you download any of them</h2>
+<ul>
+<li>Does it work with your real milk and cup, or on a screen only?</li>
+<li>What happens to your photos? Pour Score's <a href="../privacy/">privacy policy</a> says what is sent, to whom, and only after you agree.</li>
+<li>What is actually free? Pour Score's free plan has the monk's head and the heart in full.</li>
+<li>Does it teach the milk? Most faults are milk faults. See <a href="../tips/bubbly-or-thin-how-to-read-your-milk-before-you-pour/">bubbly or thin: how to read your milk before you pour</a>.</li>
+</ul>
+<h2>Where Pour Score fits</h2>
+<p>Pour Score is a coach first. It draws a path across your cup in time with the pour, reads your jug angle live, and lets you rehearse with an empty jug first. It teaches nine patterns in five tiers, from the <a href="../{HUB}#monks-head">monk's head</a> to the <a href="../{HUB}#swan">swan</a>. Then you can snap your cup for a star score out of 5 and log the pour.</p>
+<p>It also covers part of what a journal and a scorer do, but it is not a game, and there is no leaderboard. It is for adults, 18 and over. If you are weighing a course against an app, read <a href="../tips/latte-art-course-or-an-app/">latte art course or an app</a>.</p>
+<h2>Common questions</h2>
+{questions}{CTA}"""
+    ld = [{'@context': 'https://schema.org', '@type': 'FAQPage', 'mainEntity': [
+        {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip(a)}} for q, a in qs]},
+          crumbs(('Home', ''), ('Which latte art app?', WHICH))]
+    desc = 'Simulator, practice journal, photo scorer or live coach? A plain guide to the four kinds of latte art app, who each suits and how to choose.'
+    return 'Which Latte Art App? Four Kinds Compared | Pour Score', desc, body, ld
 
 
 def home_ld():
