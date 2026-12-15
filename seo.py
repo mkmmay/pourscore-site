@@ -121,6 +121,11 @@ CTA = '''<section class="final"><img class="l" src="../patterns/rosetta.webp" wi
 <a class="btn" href="https://apps.apple.com/app/id6819602549">Download on the App Store</a></div></section>'''
 
 
+# The short "get the app" strip near the top of the pages that already pull search visits. Christmas wording: take it out in January.
+STRIP = '''<aside class="note"><p><strong>New machine this Christmas?</strong> Pour Score guides your first pours live on your iPhone and shows your jug angle as you pour. Start with the free plan.</p>
+<a class="btn sm" href="https://apps.apple.com/app/id6819602549">Get Pour Score on the App Store</a></aside>'''
+
+
 ARROW = '<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 
@@ -212,6 +217,7 @@ def learn_page():
     questions = ''.join(f'<h3>{esc(q)}</h3>\n<p>{a}</p>\n' for q, a in qs)
     lead = "Latte art for beginners: what a home barista needs, how much milk each drink takes, and where to go next. The milk sizes are the ones Pour Score's coach uses."
     body = f'''{head('Pour Score &middot; Learn', 'Learn latte art at home: a guide for the home barista', lead, 'rosetta')}
+{STRIP}
 <h2>What a home barista needs to start</h2>
 <p>An espresso machine, a milk jug, a cup and a phone you can prop up. The size of your jug and cup changes how much room you have for a pattern, so Pour Score asks about your coffee station once and fits the guide to it.</p>
 <h3>How much milk for each drink</h3>
@@ -289,6 +295,7 @@ def which_page():
     lead = 'Four kinds of latte art app, what each is good for, and how to choose. Compared by what they do, not by name.'
     body = f"""{head('Pour Score &middot; Compare', 'Which latte art app is right for you?', lead, 'tulip')}
 <p><strong>Pick a simulator to play, a practice journal to track real pours, a photo scorer for a verdict, or a coach to be guided through the pour itself. Pour Score is a coach, for iPhone.</strong></p>
+{STRIP}
 <p>Most latte art apps do one of four jobs. Knowing which one you need saves you downloading three.</p>
 <h2>The four kinds of latte art app</h2>
 {tbl}

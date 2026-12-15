@@ -9,7 +9,7 @@ from datetime import date
 from pathlib import Path
 
 import markdown
-from seo import BASE, CTA, crumbs, esc, head
+from seo import BASE, CTA, STRIP, crumbs, esc, head
 
 HERE = Path(__file__).parent
 HUB = 'tips/'
@@ -40,13 +40,18 @@ TIP_CTA = CTA.replace('../', '../../').replace(
 assert 'each week' in TIP_CTA
 
 
+def post_html(p):
+    html = markdown.markdown(p['body'])
+    return html.replace('</p>', '</p>\n' + STRIP, 1) if p.get('strip') else html  # strip: yes in the front matter puts the app strip after the opening answer
+
+
 def post_page(p, posts=()):
     url = f'{HUB}{p["slug"]}/'
     words = len(p['body'].split())
     meta = f'<p class="ml"><time datetime="{p["date"]}">{nice(p["date"])}</time> &middot; {max(1, round(words / 200))} min read</p>'
     more = [q for q in posts if q['slug'] != p['slug']][:3]  # newest three others: gives every post inbound links, not just the hub
     more = ('<h2>Keep reading</h2>\n<ul>\n' + ''.join(f'<li><a href="../{q["slug"]}/">{esc(q["title"])}</a></li>\n' for q in more) + '</ul>\n') if more else ''
-    body = (f'{head("Pour Score &middot; Tips", esc(p["title"]), esc(p["description"]), p["art"], "../../")}\n{meta}\n{markdown.markdown(p["body"])}\n{more}{TIP_CTA}')
+    body = (f'{head("Pour Score &middot; Tips", esc(p["title"]), esc(p["description"]), p["art"], "../../")}\n{meta}\n{post_html(p)}\n{more}{TIP_CTA}')
     ld = [{'@context': 'https://schema.org', '@type': 'Article', 'headline': p['title'], 'description': p['description'],
            'datePublished': p['date'], 'dateModified': p.get('updated', p['date']), 'inLanguage': 'en-GB', 'image': BASE + 'og.png',
            'mainEntityOfPage': BASE + url, 'author': {'@type': 'Organization', 'name': 'Pour Score', 'url': BASE},

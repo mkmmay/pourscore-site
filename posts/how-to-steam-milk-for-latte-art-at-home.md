@@ -2,6 +2,7 @@ title: How to Steam Milk for Latte Art at Home
 description: Steaming milk for latte art comes down to two steps: make tiny bubbles early, then split them down until the milk pours like a liquid.
 date: 2026-11-04
 art: heart
+strip: yes
 ---
 **To steam milk for latte art, make tiny bubbles early with the tip under the surface, then lift slightly and let the whirlpool break them down until the milk pours like a liquid.**
 
